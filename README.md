@@ -3,8 +3,6 @@
 By Katyayni Yadav
 
 A simple library manager with a 3D bookshelf in dark blue, sky blue, white and black.
-LIVE LINK
-library-management-jet-eta.vercel.app
 
 ## Features
 - Add, search and delete books
