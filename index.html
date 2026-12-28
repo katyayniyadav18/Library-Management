@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library Management System by Katyayni Yadav</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Library Management System</h1>
+<p>By Katyayni Yadav</p>
+<form id="add">
+<input id="title" placeholder="Book title" required>
+<input id="author" placeholder="Author" required>
+<button>Add book</button>
+</form>
+<input id="search" placeholder="Search books">
+<p id="count"></p>
+<div id="shelf"></div>
+<script>
+const $ = id => document.getElementById(id);
+let books = [{title:"Let Us C", author:"Yashavant Kanetkar", student:""}];
+try { books = JSON.parse(localStorage.getItem("books")) || books; } catch (e) {}
+
+function el(tag, text, parent) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.appendChild(node);
+  return node;
+}
+function update() {
+  try { localStorage.setItem("books", JSON.stringify(books)); } catch (e) {}
+  render();
+}
+function render() {
+  const word = $("search").value.toLowerCase();
+  $("shelf").textContent = "";
+  const issued = books.filter(b => b.student).length;
+  $("count").textContent = `Total: ${books.length} | Issued: ${issued} | Available: ${books.length - issued}`;
+  books.forEach((b, i) => {
+    if (!(b.title + " " + b.author).toLowerCase().includes(word)) return;
+    const item = el("div", "", $("shelf"));
+    item.className = "item";
+    const cover = el("div", "", item);
+    cover.className = "book";
+    el("strong", b.title, cover);
+    el("span", b.author, cover);
+    el("small", b.student ? "Issued to " + b.student : "Available", cover);
+    el("button", b.student ? "Return" : "Issue", item).onclick = () => {
+      if (b.student) b.student = "";
+      else b.student = (prompt("Student name") || "").trim();
+      update();
+    };
+    el("button", "Delete", item).onclick = () => {
+      if (b.student) return alert("Return the book first.");
+      books.splice(i, 1);
+      update();
+    };
+  });
+}
+$("add").onsubmit = e => {
+  e.preventDefault();
+  const title = $("title").value.trim(), author = $("author").value.trim();
+  if (!title || !author) return;
+  books.push({title, author, student:""});
+  e.target.reset();
+  update();
+};
+$("search").oninput = render;
+render();
+</script>
+</body>
+</html>

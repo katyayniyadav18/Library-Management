@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{margin:0;padding:20px;min-height:100vh;font-family:Georgia,serif;color:#ffffff;text-align:center;background:radial-gradient(circle at top,#0b1f66,#000000)}
+h1{margin:0;text-shadow:1px 1px 0 #000000,2px 2px 0 #000000,3px 3px 0 #000000,4px 4px 0 #000000}
+form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0}
+input,button{font:inherit;padding:10px;border:0;border-radius:6px}
+input{background:#ffffff;color:#000000}
+button{background:#87ceeb;color:#0b1f66;box-shadow:0 4px 0 #000000;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #000000}
+#add,#search,#count{max-width:640px;margin-inline:auto}
+#search{width:100%}
+#count{margin-top:16px;padding:12px;border-radius:8px;background:#ffffff1f}
+#shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 34px;padding:20px 0;perspective:900px}
+.item{width:150px;border-bottom:14px solid #87ceeb;padding-bottom:12px;box-shadow:0 12px 12px -6px #0008}
+.book{position:relative;height:200px;margin:0 12px 12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;background:#0b1f66;border:2px solid #ffffff;border-radius:2px 6px 6px 2px;transform-style:preserve-3d;transform:rotateY(-28deg);transition:transform .5s;overflow-wrap:anywhere}
+.item:nth-child(3n+2) .book{background:#87ceeb;color:#000000}
+.item:nth-child(3n) .book{background:#000000}
+.book::before{content:"";position:absolute;top:3px;bottom:3px;right:-24px;width:24px;background:repeating-linear-gradient(90deg,#ffffff,#87ceeb 3px);transform-origin:left;transform:rotateY(90deg)}
+.item:hover .book,.item:focus-within .book{transform:rotateY(0) translateY(-8px)}
+.item button{padding:6px 8px;margin:2px;font-size:14px}
